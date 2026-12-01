@@ -1,0 +1,14 @@
+Devicon icons: Illustrator, Photoshop, Figma, GitHub, Google, HTML5, CSS3
+Source: https://github.com/devicons/devicon
+License: https://github.com/devicons/devicon/blob/master/LICENSE
+
+Codex icon: Lobe Icons
+Source: https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/codex.svg
+License: https://github.com/lobehub/lobe-icons/blob/master/LICENSE
+
+Google Flow is represented by the Google brand icon.
+All trademarks remain the property of their respective owners.
+
+Codex reference knot: OpenAI mark from Lobe Icons
+Source: https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/openai.svg
+Rendered as a transparent vector with a charcoal fill and the shared crayon filter.
