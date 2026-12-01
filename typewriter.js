@@ -16,12 +16,12 @@
     I: ['M 50 0 L 50 100', 'M 8 3 L 92 3', 'M 8 97 L 92 97']
   };
   let finished = false;
-  let activeAnimation;
+  const animations = [];
   const overlays = [];
   function finish() {
     if (finished) return;
     finished = true;
-    activeAnimation?.cancel();
+    animations.forEach(animation => animation.cancel());
     title.classList.remove('is-writing');
     overlays.forEach(svg => svg.remove());
   }
@@ -32,7 +32,13 @@
   }
   function makeLetter(letter, index) {
     const style = getComputedStyle(letter);
+    const marker = document.createElement('i');
+    marker.className = 'handwriting-baseline';
+    marker.setAttribute('aria-hidden', 'true');
+    letter.append(marker);
     const box = letter.getBoundingClientRect();
+    const baseline = marker.getBoundingClientRect().top - box.top;
+    marker.remove();
     const size = parseFloat(style.fontSize);
     const context = document.createElement('canvas').getContext('2d');
     context.font = `${style.fontWeight} ${size}px ${style.fontFamily}`;
@@ -42,7 +48,6 @@
     const descent = metrics.actualBoundingBoxDescent;
     const inkWidth = metrics.actualBoundingBoxLeft + metrics.actualBoundingBoxRight;
     const inkHeight = ascent + descent;
-    const baseline = (box.height - inkHeight) / 2 + ascent;
     const left = box.width / 2 - metrics.actualBoundingBoxLeft;
     const top = baseline - ascent;
     const svg = element('svg', { class: 'handwriting-letter', viewBox: `0 0 ${box.width} ${box.height}`, 'aria-hidden': 'true' });
@@ -76,19 +81,24 @@
       await document.fonts.load('400 76px "Chosun Centennial"', 'PORTFOLIO');
       if (finished) return;
       const drawings = letters.map(makeLetter);
-      for (const drawing of drawings) {
+      let delay = 0;
+      const startTime = document.timeline.currentTime;
+      const completedLetters = drawings.map(drawing => {
+        let lastStroke;
         for (let i = 0; i < drawing.strokes.length; i++) {
-          if (finished) return;
           const duration = Math.max(145, Math.min(520, drawing.lengths[i] * 2.08));
-          activeAnimation = drawing.strokes[i].animate(
+          lastStroke = drawing.strokes[i].animate(
             [{ strokeDashoffset: drawing.lengths[i] }, { strokeDashoffset: 0 }],
-            { duration, easing: 'cubic-bezier(.32, .12, .65, .9)', fill: 'forwards' }
+            { delay, duration, easing: 'linear', fill: 'forwards' }
           );
-          await activeAnimation.finished;
+          lastStroke.startTime = startTime;
+          animations.push(lastStroke);
+          delay += duration;
         }
-        // Preserve every serif and irregular edge of the original font.
-        drawing.text.removeAttribute('mask');
-      }
+        delay += 35;
+        return lastStroke.finished.then(() => drawing.text.removeAttribute('mask'));
+      });
+      await Promise.all(completedLetters);
       finish();
     } catch {
       finish();
