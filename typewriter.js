@@ -93,8 +93,7 @@
           );
           lastStroke.startTime = startTime;
           animations.push(lastStroke);
-          const hasNextStroke = i + 1 < drawing.strokes.length;
-          delay += duration - (hasNextStroke ? 45 : 0);
+          delay += duration;
         }
         delay += 35;
         return lastStroke.finished.then(() => drawing.text.removeAttribute('mask'));
