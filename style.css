@@ -63,16 +63,25 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
 .cover { display: grid; place-items: center; padding: 90px 24px; isolation: isolate; }
 .cover-content { width: min(100%, 1056px); text-align: center; }
 .year { margin: 0 0 28px; color: var(--muted); font-size: clamp(22px, 2vw, 34px); letter-spacing: .3em; padding-left: .3em; }
-.manuscript { position: relative; aspect-ratio: 1336 / 532; isolation: isolate; }
+.manuscript { position: relative; aspect-ratio: 1336 / 532; isolation: isolate; container-type: inline-size; }
 /* Display the original textured grid (x=309..1645, y=199..731),
    preserving its nine columns and three rows without redrawing the lines. */
 .manuscript::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: url("질감.jpg"); background-size: 143.712575% 178.571429%; background-position: 52.910959% 47.607656%; }
 .manuscript-row { border: 0; background: none; }
 .manuscript-row[aria-hidden="true"] { display: none; }
-.manuscript .title-row { position: absolute; left: .3%; width: 99.4%; top: 36.65%; height: 26.32%; }
-.title-row { margin: 0; display: grid; grid-template-columns: repeat(9, 1fr); align-items: center; font-family: "Chosun Centennial", Georgia, serif; font-size: clamp(26px, 4.4vw, 76px); font-weight: 400; }
-.title-row span { position: relative; filter: url("#fountain-ink"); }
-.title-row { color: #292831; }
+.manuscript .title-row { position: absolute; inset: 0; }
+.title-row { margin: 0; font-family: "Chosun Centennial", Georgia, serif; font-size: 7.2cqw; font-weight: 400; color: #292831; }
+.title-row > span { position: absolute; top: 50%; left: var(--letter-center); width: 8%; translate: -50% -50%; filter: url("#fountain-ink"); }
+/* Letter centers measured against the manuscript's left and right borders in 표지.jpg. */
+.title-row > span:nth-child(1) { --letter-center: 13.8%; }
+.title-row > span:nth-child(2) { --letter-center: 22.7%; }
+.title-row > span:nth-child(3) { --letter-center: 31.8%; }
+.title-row > span:nth-child(4) { --letter-center: 39.9%; }
+.title-row > span:nth-child(5) { --letter-center: 48.7%; }
+.title-row > span:nth-child(6) { --letter-center: 57.2%; }
+.title-row > span:nth-child(7) { --letter-center: 66.1%; }
+.title-row > span:nth-child(8) { --letter-center: 73.4%; }
+.title-row > span:nth-child(9) { --letter-center: 81.3%; }
 .title-row.is-writing > span { color: transparent; }
 .handwriting-baseline { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
 .handwriting-letter { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
