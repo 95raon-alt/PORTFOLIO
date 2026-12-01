@@ -79,10 +79,10 @@
       for (const drawing of drawings) {
         for (let i = 0; i < drawing.strokes.length; i++) {
           if (finished) return;
-          const duration = Math.max(180, Math.min(650, drawing.lengths[i] * 2.6));
+          const duration = Math.max(145, Math.min(520, drawing.lengths[i] * 2.08));
           activeAnimation = drawing.strokes[i].animate(
             [{ strokeDashoffset: drawing.lengths[i] }, { strokeDashoffset: 0 }],
-            { duration, easing: 'ease-in-out', fill: 'forwards' }
+            { duration, easing: 'cubic-bezier(.32, .12, .65, .9)', fill: 'forwards' }
           );
           await activeAnimation.finished;
         }

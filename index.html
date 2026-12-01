@@ -6,7 +6,7 @@
   <meta name="description" content="서비스 기획자 허지민의 포트폴리오. 프로필, 학력, 경력과 보유 기술을 소개합니다.">
   <title>허지민 | Service Planner Portfolio</title>
   <link rel="preload" href="fonts/ChosunCentennial.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=handwriting-14">
+  <link rel="stylesheet" href="style.css?v=handwriting-15">
 </head>
 <body>
   <svg class="visual-filters" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
@@ -19,6 +19,15 @@
         </feComponentTransfer>
         <feDisplacementMap in="SourceGraphic" in2="grain" scale=".55" xChannelSelector="R" yChannelSelector="G" result="rough-edge"/>
         <feComposite in="rough-edge" in2="wax" operator="in"/>
+      </filter>
+      <filter id="fountain-ink" x="-10%" y="-20%" width="120%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="2" seed="8" result="paper-grain"/>
+        <feDisplacementMap in="SourceGraphic" in2="paper-grain" scale=".45" xChannelSelector="R" yChannelSelector="G" result="ink"/>
+        <feGaussianBlur in="ink" stdDeviation=".45" result="bleed"/>
+        <feComponentTransfer in="bleed" result="soft-bleed">
+          <feFuncA type="linear" slope=".32"/>
+        </feComponentTransfer>
+        <feMerge><feMergeNode in="soft-bleed"/><feMergeNode in="ink"/></feMerge>
       </filter>
     </defs>
   </svg>
@@ -72,7 +81,7 @@
               <li><span class="skill-name"><span class="skill-icons" aria-hidden="true"><img src="icons/photoshop.svg" alt="" width="20" height="20"></span><span>Adobe Photoshop</span></span><span class="skill-boxes" role="meter" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" aria-label="Adobe Photoshop 숙련도 5 중 3"><i class="filled" aria-hidden="true"></i><i class="filled" aria-hidden="true"></i><i class="filled" aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span></li>
               <li><span class="skill-name"><span class="skill-icons" aria-hidden="true"><img src="icons/figma.svg" alt="" width="20" height="20"></span><span>Figma</span></span><span class="skill-boxes" role="meter" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" aria-label="Figma 숙련도 5 중 3"><i class="filled" aria-hidden="true"></i><i class="filled" aria-hidden="true"></i><i class="filled" aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span></li>
               <li><span class="skill-name"><span class="skill-icons" aria-hidden="true"><img src="icons/codex-knot.svg?v=crayon" alt="" width="20" height="20"></span><span>Codex</span></span><span class="skill-boxes" role="meter" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" aria-label="Codex 숙련도 5 중 3"><i class="filled" aria-hidden="true"></i><i class="filled" aria-hidden="true"></i><i class="filled" aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span></li>
-              <li><span class="skill-name"><span class="skill-icons" aria-hidden="true"><img src="icons/google.svg" alt="" width="20" height="20"></span><span>Google Flow</span></span><span class="skill-boxes" role="meter" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2" aria-label="Google Flow 숙련도 5 중 2"><i class="filled" aria-hidden="true"></i><i class="filled" aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span></li>
+              <li><span class="skill-name"><span class="skill-icons" aria-hidden="true"><img class="google-flow-icon" src="icons/google-flow-crayon.svg" alt="" width="20" height="20"></span><span>Google Flow</span></span><span class="skill-boxes" role="meter" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2" aria-label="Google Flow 숙련도 5 중 2"><i class="filled" aria-hidden="true"></i><i class="filled" aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span></li>
               <li><span class="skill-name"><span class="skill-icons" aria-hidden="true"><img src="icons/github.svg" alt="" width="20" height="20"></span><span>GitHub</span></span><span class="skill-boxes" role="meter" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" aria-label="GitHub 숙련도 5 중 3"><i class="filled" aria-hidden="true"></i><i class="filled" aria-hidden="true"></i><i class="filled" aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span></li>
               <li><span class="skill-name"><span class="skill-icons" aria-hidden="true"><img src="icons/css3.svg" alt="" width="20" height="20"></span><span>HTML/CSS</span></span><span class="skill-boxes" role="meter" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" aria-label="HTML/CSS 숙련도 5 중 3"><i class="filled" aria-hidden="true"></i><i class="filled" aria-hidden="true"></i><i class="filled" aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span></li>
             </ul>
@@ -85,6 +94,6 @@
       </div>
     </section>
   </main>
-  <script src="typewriter.js?v=handwriting-strokes-15"></script>
+  <script src="typewriter.js?v=handwriting-strokes-16"></script>
 </body>
 </html>
