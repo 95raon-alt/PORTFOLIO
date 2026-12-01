@@ -5,6 +5,41 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "Pretendard";
+  src: url("fonts/Pretendard-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pridi";
+  src: url("fonts/Pridi-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("fonts/Pretendard-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pridi";
+  src: url("fonts/Pridi-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pridi";
+  src: url("fonts/Pridi-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   color-scheme: light;
   --paper: #f4f1e8;
@@ -44,22 +79,25 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
 .profile-link span { display: block; font-size: 22px; margin-top: 3px; }
 .profile { display: grid; align-items: center; padding: 100px max(5vw, 24px); isolation: isolate; }
 .profile-layout { width: min(100%, 1440px); margin-inline: auto; display: grid; grid-template-columns: 355px 1fr; column-gap: clamp(60px, 10vw, 200px); }
-.portrait-placeholder { width: 100%; aspect-ratio: 355 / 474; background-color: rgba(255, 255, 255, .75); }
+.portrait { position: relative; width: 100%; aspect-ratio: 355 / 474; overflow: hidden; background-color: #ffffff; }
+.portrait img { position: absolute; width: 540.845071%; max-width: none; height: auto; left: -67.605634%; top: -39.029536%; }
 .identity h2 { margin: 34px 0 20px; font-size: 26px; font-weight: 500; }
-.identity h2 span { margin-left: 14px; color: #56504a; font-family: Georgia, serif; font-size: 16px; white-space: nowrap; }
-.contact { margin: 0; font-size: 16px; line-height: 1.8; }
+.identity h2 span { margin-left: 14px; color: #5A5A55; font-family: "Pridi", Georgia, serif; font-size: 16px; font-weight: 300; white-space: nowrap; }
+.contact { margin: 0; font-family: "Pridi", Georgia, serif; font-size: 16px; font-weight: 400; color: #000000; line-height: 1.8; }
 .contact div { display: grid; grid-template-columns: 62px 1fr; }
-.contact dt { font-family: Georgia, serif; }
+.contact dt { font-family: inherit; }
 .contact dd { margin: 0; overflow-wrap: anywhere; }
 .details { display: grid; grid-template-columns: 1.15fr 1fr; gap: 54px 64px; align-content: start; padding-top: 28px; }
-h3 { margin: 0 0 26px; font-family: Georgia, "Times New Roman", serif; font-size: 20px; color: var(--red); }
+h3 { margin: 0 0 26px; font-family: "Pridi", Georgia, serif; font-size: 20px; font-weight: 500; color: var(--red); }
 ul { padding: 0; margin: 0; list-style: none; }
 .history { display: grid; gap: 18px; }
 .history p { margin: 0; font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: break-word; }
-.history .date { margin-bottom: 5px; font-size: 15px; color: #4f4a44; }
+.profile { color: #000000; }
+.history .date { margin-bottom: 5px; font-family: "Pridi", Georgia, serif; font-size: 18px; font-weight: 400; color: #444444; }
+.education .history p:not(.date), .experience .history p:not(.date), .certificate .history p:not(.date) { font-family: "Pretendard", Arial, sans-serif; font-size: 18px; font-weight: 500; }
 .skill-list { display: grid; gap: 14px; max-width: 350px; }
 .skill-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 17px; }
-.skill-name { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.skill-name { display: flex; align-items: center; gap: 10px; min-width: 0; font-family: "Pretendard", Arial, sans-serif; font-size: 18px; font-weight: 400; }
 .skill-name > span:last-child { overflow-wrap: anywhere; }
 .skill-icons { display: flex; align-items: center; justify-content: center; gap: 2px; width: 38px; flex: 0 0 38px; }
 .visual-filters { position: absolute; overflow: hidden; pointer-events: none; }
