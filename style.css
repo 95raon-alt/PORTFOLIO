@@ -72,8 +72,8 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
 .manuscript .title-row { position: absolute; left: .3%; width: 99.4%; top: 36.65%; height: 26.32%; }
 .title-row { margin: 0; display: grid; grid-template-columns: repeat(9, 1fr); align-items: center; font-family: "Chosun Centennial", Georgia, serif; font-size: clamp(26px, 4.4vw, 76px); font-weight: 400; }
 .title-row span { position: relative; }
-.title-row.is-typing span { color: transparent; }
-.title-row.is-typing span.is-visible { color: var(--ink); }
+.title-row.is-writing > span { color: transparent; }
+.handwriting-letter { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .role { margin: 30px 0 0; padding-left: .3em; color: var(--muted); font-size: clamp(16px, 2vw, 30px); letter-spacing: .3em; }
 .profile-link { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 14px; text-align: center; }
 .profile-link span { display: block; font-size: 22px; margin-top: 3px; }
@@ -132,7 +132,8 @@ ul { padding: 0; margin: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .title-row span { animation: none; }
-  .title-row.is-typing span { color: var(--ink); }
+  .title-row.is-writing > span { color: var(--ink); }
+  .handwriting-letter { display: none; }
   .title-row span::after { animation: none; display: none; }
 }
 @media print {
@@ -142,7 +143,8 @@ ul { padding: 0; margin: 0; list-style: none; }
   .profile { break-after: auto; }
   .profile-link, .skip-link { display: none; }
   .title-row span { animation: none; }
-  .title-row.is-typing span { color: var(--ink); }
+  .title-row.is-writing > span { color: var(--ink); }
+  .handwriting-letter { display: none; }
   .title-row span::after { display: none; }
   .profile-layout { grid-template-columns: 60mm 1fr; gap: 16mm; }
   .details { grid-template-columns: 1fr 1fr; gap: 8mm; }
