@@ -4,14 +4,16 @@
   const letters = [...title.children];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const ns = 'http://www.w3.org/2000/svg';
+  // Upright print capitals: downstrokes top-to-bottom, crossbars left-to-right.
+  // O starts at the top and travels counterclockwise; R finishes with its leg.
   const penPaths = {
-    P: ['M 12 100 L 12 0', 'M 10 0 C 110 -12 110 60 12 55'],
+    P: ['M 12 0 L 12 100', 'M 10 0 C 110 -12 110 60 12 55'],
     O: ['M 52 0 C -15 -8 -17 105 50 100 C 117 105 115 -8 52 0'],
-    R: ['M 12 100 L 12 0', 'M 10 0 C 110 -12 110 60 12 53', 'M 48 53 L 96 100'],
+    R: ['M 12 0 L 12 100', 'M 10 0 C 110 -12 110 60 12 53', 'M 48 53 L 96 100'],
     T: ['M 0 3 L 100 3', 'M 50 0 L 50 100'],
-    F: ['M 12 100 L 12 0', 'M 10 3 L 100 3', 'M 12 49 L 82 49'],
+    F: ['M 12 0 L 12 100', 'M 10 3 L 100 3', 'M 12 49 L 82 49'],
     L: ['M 12 0 L 12 100', 'M 10 97 L 100 97'],
-    I: ['M 8 3 L 92 3', 'M 50 0 L 50 100', 'M 8 97 L 92 97']
+    I: ['M 50 0 L 50 100', 'M 8 3 L 92 3', 'M 8 97 L 92 97']
   };
   let finished = false;
   let activeAnimation;
