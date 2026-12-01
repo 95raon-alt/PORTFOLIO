@@ -119,7 +119,44 @@ ul { padding: 0; margin: 0; list-style: none; }
 .skill-boxes { appearance: none; display: grid; grid-template-columns: repeat(5, 14px); flex: 0 0 auto; border: 1px solid #cb6655; height: 16px; background: transparent; }
 .skill-boxes i { appearance: none; display: block; width: 14px; height: 14px; border-right: 1px solid #cb6655; background: transparent; }
 .skill-boxes i:last-child { border-right: 0; }
-.skill-boxes i.filled { background-color: #ed7764; background-image: url("../크레용.png"); background-size: 170% 170%; background-position: center; background-repeat: no-repeat; }
+.skill-boxes i.filled { position: relative; }
+.skill-boxes i.filled::before { content: ""; position: absolute; inset: 0; background: #ed7764 url("../크레용.png") center / 170% 170% no-repeat; }
+.skill-paint-masks { position: absolute; width: 0; height: 0; pointer-events: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  #profile { --profile-duration: 600ms; --profile-interval: 150ms; --skill-paint-duration: 760ms; --skill-paint-gap: 100ms; }
+  #profile .education { --profile-delay: var(--profile-interval); }
+  #profile .experience { --profile-delay: calc(2 * var(--profile-interval)); }
+  #profile .skills { --profile-delay: calc(3 * var(--profile-interval)); }
+  #profile .certificate { --profile-delay: calc(4 * var(--profile-interval)); }
+  #profile.awaiting-reveal :is(.identity, .education, .experience, .skills, .certificate) {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  #profile.is-revealing :is(.identity, .education, .experience, .skills, .certificate) {
+    animation: reveal-profile-group var(--profile-duration) ease-out var(--profile-delay, 0ms) backwards;
+  }
+  #profile.awaiting-reveal .skill-boxes .filled::before { visibility: hidden; }
+  #profile.is-revealing .skill-boxes .filled::before {
+    mask-image: var(--skill-mask, none);
+  }
+  #profile.is-revealing .skill-paint-masks path {
+    animation: color-skill-box var(--skill-paint-duration) linear
+      calc(3 * var(--profile-interval) + var(--profile-duration) + 200ms + var(--skill-paint-index) * (var(--skill-paint-duration) + var(--skill-paint-gap))) both;
+  }
+  @keyframes reveal-profile-group {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes color-skill-box {
+    from { stroke-dashoffset: 100; }
+    /* Hold the crayon at each turn for about 30 ms. */
+    17%, 21% { stroke-dashoffset: 80; }
+    38%, 42% { stroke-dashoffset: 60; }
+    57%, 61% { stroke-dashoffset: 40; }
+    80%, 84% { stroke-dashoffset: 20; }
+    to { stroke-dashoffset: 0; }
+  }
+}
 @media (min-width: 1600px) { .profile-layout { column-gap: 200px; } }
 @media (max-width: 1200px) {
   .profile-layout { grid-template-columns: 280px 1fr; gap: 60px; }

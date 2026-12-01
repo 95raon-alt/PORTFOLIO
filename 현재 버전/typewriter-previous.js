@@ -110,3 +110,55 @@
   window.addEventListener('beforeprint', finish, { once: true });
   write();
 })();
+
+(() => {
+  const profile = document.getElementById('profile');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!profile || !('IntersectionObserver' in window) || reducedMotion.matches) return;
+
+  const svgNamespace = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNamespace, 'svg');
+  svg.classList.add('skill-paint-masks');
+  svg.setAttribute('aria-hidden', 'true');
+  const defs = document.createElementNS(svgNamespace, 'defs');
+  svg.append(defs);
+
+  profile.querySelectorAll('.skill-boxes .filled').forEach((cell, index) => {
+    const id = `skill-paint-${index}`;
+    const mask = document.createElementNS(svgNamespace, 'mask');
+    mask.id = id;
+    mask.setAttribute('maskContentUnits', 'objectBoundingBox');
+
+    const stroke = document.createElementNS(svgNamespace, 'path');
+    stroke.setAttribute('d', 'M 0 0 L .18 1 .39 0 .58 1 .81 0 1 1');
+    stroke.setAttribute('fill', 'none');
+    stroke.setAttribute('stroke', 'white');
+    stroke.setAttribute('stroke-width', '.60');
+    stroke.setAttribute('stroke-linecap', 'round');
+    stroke.setAttribute('stroke-linejoin', 'round');
+    stroke.setAttribute('pathLength', '100');
+    stroke.setAttribute('stroke-dasharray', '100 100');
+    stroke.setAttribute('stroke-dashoffset', '100');
+    stroke.style.setProperty('--skill-paint-index', index);
+    cell.style.setProperty('--skill-mask', `url("#${id}")`);
+    stroke.addEventListener('animationend', () => cell.style.removeProperty('--skill-mask'), { once: true });
+    mask.append(stroke);
+    defs.append(mask);
+  });
+  profile.append(svg);
+
+  const threshold = 0.25;
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= threshold)) return;
+    observer.disconnect();
+    profile.classList.replace('awaiting-reveal', 'is-revealing');
+  }, { threshold });
+
+  reducedMotion.addEventListener('change', event => {
+    if (!event.matches) return;
+    observer.disconnect();
+    profile.classList.remove('awaiting-reveal', 'is-revealing');
+  });
+  profile.classList.add('awaiting-reveal');
+  observer.observe(profile);
+})();
