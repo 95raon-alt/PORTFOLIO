@@ -109,3 +109,133 @@
   window.addEventListener('beforeprint', finish, { once: true });
   write();
 })();
+
+(() => {
+  const profile = document.getElementById('profile');
+  if (!profile) return;
+
+  function enterProfile() {
+    profile.classList.replace('profile-pending', 'profile-entering');
+    profile.dispatchEvent(new Event('profileenter'));
+    window.removeEventListener('scroll', checkPosition);
+    window.removeEventListener('resize', checkPosition);
+    profile.removeEventListener('focusin', enterProfile);
+  }
+
+  function checkPosition() {
+    if (profile.getBoundingClientRect().top <= window.innerHeight * .65) enterProfile();
+  }
+
+  profile.classList.add('profile-pending');
+  window.addEventListener('scroll', checkPosition, { passive: true });
+  window.addEventListener('resize', checkPosition);
+  profile.addEventListener('focusin', enterProfile);
+  checkPosition();
+})();
+
+(() => {
+  const skills = document.querySelector('#profile .skills');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!skills || motion.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+
+  const cells = [...skills.querySelectorAll('.skill-boxes .filled')];
+  const details = skills.closest('.details');
+  const profile = skills.closest('#profile');
+  const duration = 1100;
+  const gap = 100;
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const masks = document.createElementNS(svgNS, 'svg');
+  masks.classList.add('visual-filters');
+  masks.setAttribute('width', '0');
+  masks.setAttribute('height', '0');
+  masks.setAttribute('aria-hidden', 'true');
+  const defs = masks.appendChild(document.createElementNS(svgNS, 'defs'));
+
+  // Sweep across parallel diagonals in a unit square. The curved turns sit
+  // just outside the cell so both directions deposit color against its edges.
+  const point = ([x, y]) => `${x.toFixed(3)} ${y.toFixed(3)}`;
+  const offset = ([x, y], distance) => [x + distance, y - distance];
+  let previousEnd;
+  const pathData = Array.from({ length: 8 }, (_, index) => {
+    const diagonal = .16 + index * .24;
+    const edge = Math.min(diagonal + .04, 1.04);
+    const upperRight = [edge, diagonal - edge];
+    const lowerLeft = [diagonal - edge, edge];
+    const [start, end] = index % 2 ? [lowerLeft, upperRight] : [upperRight, lowerLeft];
+    const turn = index % 2 ? -.10 : .10;
+    const entry = previousEnd
+      ? `C ${point(offset(previousEnd, turn))} ${point(offset(start, turn))} ${point(start)}`
+      : `M ${point(offset(start, .24))}`;
+    previousEnd = end;
+    return `${entry} L ${point(end)}`;
+  }).join(' ');
+
+  let observer;
+  let animations = [];
+  function finish() {
+    observer.disconnect();
+    profile.removeEventListener('profileenter', observeSkills);
+    skills.classList.remove('crayon-pending', 'crayon-painting');
+    animations.forEach(animation => animation.cancel());
+    cells.forEach(cell => cell.style.removeProperty('--crayon-mask'));
+    masks.remove();
+    motion.removeEventListener('change', onMotionChange);
+  }
+
+  function onMotionChange(event) {
+    if (event.matches) finish();
+  }
+
+  async function paint() {
+    try {
+      const entrance = details.getAnimations().find(animation => animation.animationName === 'profile-slide-in');
+      if (entrance) await entrance.finished;
+      if (!skills.classList.contains('crayon-pending')) return;
+
+      document.body.append(masks);
+      // Cells in the same column share a start time across all skill rows.
+      const startTime = document.timeline.currentTime;
+      animations = cells.map((cell, index) => {
+        const column = Array.from(cell.parentElement.children).indexOf(cell);
+        const mask = defs.appendChild(document.createElementNS(svgNS, 'mask'));
+        mask.id = `skill-crayon-mask-${index}`;
+        mask.setAttribute('maskContentUnits', 'objectBoundingBox');
+        mask.setAttribute('mask-type', 'alpha');
+        const path = mask.appendChild(document.createElementNS(svgNS, 'path'));
+        path.setAttribute('d', pathData);
+        path.setAttribute('pathLength', '1');
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', 'white');
+        path.setAttribute('stroke-width', '.38');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-dasharray', '1 2');
+        cell.style.setProperty('--crayon-mask', `url("#${mask.id}")`);
+        const animation = path.animate(
+          [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+          { delay: 200 + column * (duration + gap), duration, easing: 'linear', fill: 'both' }
+        );
+        animation.startTime = startTime;
+        return animation;
+      });
+      skills.classList.replace('crayon-pending', 'crayon-painting');
+      await Promise.all(animations.map(animation => animation.finished));
+    } finally {
+      finish();
+    }
+  }
+
+  skills.classList.add('crayon-pending');
+  motion.addEventListener('change', onMotionChange);
+  observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < .2) return;
+    observer.disconnect();
+    paint().catch(() => {});
+  }, { threshold: .2 });
+
+  function observeSkills() {
+    observer.observe(skills);
+  }
+
+  if (profile.classList.contains('profile-entering')) observeSkills();
+  else profile.addEventListener('profileenter', observeSkills, { once: true });
+})();

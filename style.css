@@ -81,6 +81,17 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; }
 .profile-link span { display: block; font-size: 22px; margin-top: 3px; }
 .profile { display: grid; align-items: center; padding: 100px max(5vw, 24px); isolation: isolate; }
 .profile-layout { width: min(100%, 1440px); margin-inline: auto; display: grid; grid-template-columns: 355px 1fr; column-gap: clamp(60px, 10vw, 200px); }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .profile { overflow: clip; }
+  .profile-pending :is(.identity, .details) { opacity: 0; }
+  .profile-entering .identity { --slide-from: -72px; }
+  .profile-entering .details { --slide-from: 72px; }
+  .profile-entering :is(.identity, .details) { animation: profile-slide-in 750ms cubic-bezier(.22, 1, .36, 1); }
+  @keyframes profile-slide-in {
+    from { transform: translateX(var(--slide-from)); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+}
 .portrait { position: relative; width: 100%; aspect-ratio: 355 / 474; overflow: hidden; background-color: #ffffff; }
 .portrait img { position: absolute; width: 540.845071%; max-width: none; height: auto; left: -67.605634%; top: -39.029536%; }
 .identity h2 { margin: 34px 0 20px; font-size: 26px; font-weight: 500; }
@@ -110,7 +121,12 @@ ul { padding: 0; margin: 0; list-style: none; }
 .skill-boxes { appearance: none; display: grid; grid-template-columns: repeat(5, 14px); flex: 0 0 auto; border: 1px solid #cb6655; height: 16px; background: transparent; }
 .skill-boxes i { appearance: none; display: block; width: 14px; height: 14px; border-right: 1px solid #cb6655; background: transparent; }
 .skill-boxes i:last-child { border-right: 0; }
-.skill-boxes i.filled { background-color: #ed7764; background-image: url("크레용.png"); background-size: 170% 170%; background-position: center; background-repeat: no-repeat; }
+.skill-boxes i.filled { position: relative; }
+.skill-boxes i.filled::before { content: ""; position: absolute; inset: 0; background: #ed7764 url("크레용.png") center / 170% 170% no-repeat; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .skills.crayon-pending .filled::before { visibility: hidden; }
+  .skills.crayon-painting .filled::before { mask-image: var(--crayon-mask); }
+}
 @media (min-width: 1600px) { .profile-layout { column-gap: 200px; } }
 @media (max-width: 1200px) {
   .profile-layout { grid-template-columns: 280px 1fr; gap: 60px; }
