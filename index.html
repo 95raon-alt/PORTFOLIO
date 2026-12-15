@@ -7,9 +7,22 @@
   <meta name="description" content="서비스 기획자 허지민의 포트폴리오. 프로필, 학력, 경력과 보유 기술을 소개합니다.">
   <title>허지민 | Service Planner Portfolio</title>
   <link rel="preload" href="fonts/ChosunCentennial.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=skill-crayon-1">
+  <link rel="stylesheet" href="style.css?v=page-curl-1">
+  <link rel="preload" href="종이질감.png" as="image">
+  <link rel="preload" href="질감.jpg" as="image">
+  <link rel="preload" href="크레용.png" as="image">
 </head>
 <body>
+  <div id="intro" hidden role="progressbar" aria-label="포트폴리오 로딩" aria-valuenow="0">
+    <canvas></canvas>
+  </div>
+  <script>
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const intro = document.getElementById('intro');
+      intro.hidden = false;
+      setTimeout(() => { intro.hidden = true; }, 10000);
+    }
+  </script>
   <svg class="visual-filters" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
     <defs>
       <filter id="crayon-icon" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
@@ -85,6 +98,8 @@
       </div>
     </section>
   </main>
-  <script src="typewriter.js?v=skill-crayon-2"></script>
+  <script src="page-curl.js"></script>
+  <script src="intro.js"></script>
+  <script src="typewriter.js?v=page-curl-1"></script>
 </body>
 </html>

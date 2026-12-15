@@ -78,6 +78,9 @@
     if (reducedMotion.matches) return;
     title.classList.add('is-writing');
     try {
+      await window.portfolioIntro;
+      if (finished) return;
+      window.addEventListener('resize', finish, { once: true });
       await document.fonts.load('400 76px "Chosun Centennial"', 'PORTFOLIO');
       if (finished) return;
       const drawings = letters.map(makeLetter);
@@ -105,7 +108,6 @@
     }
   }
   reducedMotion.addEventListener('change', event => { if (event.matches) finish(); });
-  window.addEventListener('resize', finish, { once: true });
   window.addEventListener('beforeprint', finish, { once: true });
   write();
 })();
